@@ -17,21 +17,23 @@ const loginHandler = async(e)=>{
         body: JSON.stringify({ email, password })
       });
       const data = await response.json();
-      if (response.ok) {
-        alert("Login Successful");
-        localStorage.setItem('loginToken', data.token);
-        setEmail("");
-        setPassword("");
-        showWelcomeHandler();
+      if (!response.ok) {
+        alert(data.error || "Login Failed");
+        return;
       }
+      alert("Login Successful");
+      localStorage.setItem('loginToken', data.token);
+      setEmail("");
+      setPassword("");
+      showWelcomeHandler();
+
       const vendorId = data.vendorId;
       const vendorResponse = await fetch(`${API_URL}vendor/single-vendor/${vendorId}`)
       const vendorData = await vendorResponse.json();
       if(vendorResponse.ok){
         const vendorFirmId = vendorData.vendorFirmId;
         console.log("checking for firmId",vendorFirmId);
-        const vendorFirmName = vendorData.vendor.firm[0].firmname;
-        // console.log("my firm name is",vendorFirmName);
+        const vendorFirmName = vendorData.vendor.firm && vendorData.vendor.firm.length > 0 ? vendorData.vendor.firm[0].firmname : "";
         localStorage.setItem('firmId', vendorFirmId);
         localStorage.setItem('firmName', vendorFirmName);
         localStorage.setItem('showWelcome', 'true');
