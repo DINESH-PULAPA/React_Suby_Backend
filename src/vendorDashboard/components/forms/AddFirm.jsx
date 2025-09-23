@@ -38,7 +38,8 @@ const AddFirm = () => {
         try {
             const loginToken = localStorage.getItem("loginToken");
             if (!loginToken) {
-                console.error("user not authenticated");
+                alert("Please login first.");
+                return;
             }
             const formData = new FormData();
             formData.append("firmname", firmName); // changed to match backend

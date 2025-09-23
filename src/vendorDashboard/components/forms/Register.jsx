@@ -25,6 +25,7 @@ const handleSubmit=async(e)=>{ // using for not page refersh
         setUsername("");
         setEmail("");
         setPassword("");
+        localStorage.setItem("loginToken", data.token);
         alert("Vendor Registration Successful");
         showLoginHandler(); 
       }
